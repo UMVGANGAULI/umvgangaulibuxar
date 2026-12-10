@@ -66,6 +66,7 @@ fun SchoolApp(viewModel: SchoolViewModel) {
     val registrationMessage by viewModel.registrationMessage.collectAsStateWithLifecycle()
     val isRegisterSuccess by viewModel.isRegisterSuccess.collectAsStateWithLifecycle()
     val lastRegisteredMobile by viewModel.lastRegisteredMobile.collectAsStateWithLifecycle()
+    val lastRegisteredStudent by viewModel.lastRegisteredStudent.collectAsStateWithLifecycle()
 
     // Teacher Reg
     val teacherRegMessage by viewModel.teacherRegMessage.collectAsStateWithLifecycle()
@@ -151,9 +152,13 @@ fun SchoolApp(viewModel: SchoolViewModel) {
                 registrationMessage = registrationMessage,
                 isRegisterSuccess = isRegisterSuccess,
                 lastRegisteredMobile = lastRegisteredMobile,
+                lastRegisteredStudent = lastRegisteredStudent,
                 onRegisterSubmit = { fullName, fatherName, motherName, studentClass, stream, section,
                                      rollNumber, gender, dob, mobileNumber, villageAddress, category,
-                                     bloodGroup, aadharNumber ->
+                                     bloodGroup, aadharNumber, academicSession, admissionType,
+                                     religion, nationality, isDifferentlyAbled, identificationMark,
+                                     apaaRId, previousSchoolName, previousClassPassed, tcNumber,
+                                     tcDate, bankAccountNo, bankIfscCode, photoUriString ->
                     viewModel.registerStudent(
                         fullName = fullName,
                         fatherName = fatherName,
@@ -168,10 +173,24 @@ fun SchoolApp(viewModel: SchoolViewModel) {
                         villageAddress = villageAddress,
                         category = category,
                         bloodGroup = bloodGroup,
-                        aadharNumber = aadharNumber
+                        aadharNumber = aadharNumber,
+                        academicSession = academicSession,
+                        admissionType = admissionType,
+                        religion = religion,
+                        nationality = nationality,
+                        isDifferentlyAbled = isDifferentlyAbled,
+                        identificationMark = identificationMark,
+                        apaaRId = apaaRId,
+                        previousSchoolName = previousSchoolName,
+                        previousClassPassed = previousClassPassed,
+                        tcNumber = tcNumber,
+                        tcDate = tcDate,
+                        bankAccountNo = bankAccountNo,
+                        bankIfscCode = bankIfscCode,
+                        photoUriString = photoUriString
                     )
                 },
-                onNavigateToLogin = { prefilledMobile ->
+                onNavigateToLogin = { _ ->
                     viewModel.clearRegistrationStatus()
                     viewModel.navigateTo(getHomeDestination())
                 },

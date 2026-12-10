@@ -20,7 +20,7 @@ import com.example.data.model.Student
         com.example.data.model.SchoolNotice::class,
         com.example.data.model.AppControlSettings::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class SchoolDatabase : RoomDatabase() {

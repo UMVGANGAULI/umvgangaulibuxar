@@ -7,4 +7,6 @@
     <cache-path name="cache_staff_cards" path="staff_id_cards/" />
     <files-path name="files_certificates" path="certificates/" />
     <files-path name="files_marksheets" path="marksheets/" />
+    <files-path name="files_admission_forms" path="admission_forms/" />
+    <cache-path name="cache_app_share" path="app_share/" />
 </paths>

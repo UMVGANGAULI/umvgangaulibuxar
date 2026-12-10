@@ -27,8 +27,10 @@ import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FactCheck
+import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Public
@@ -77,7 +79,9 @@ import com.example.data.model.Student
 import com.example.data.model.StudentMarksheet
 import com.example.data.model.Teacher
 import com.example.ui.components.AutoScrollingNoticeBoard
+import com.example.ui.components.InstallShareAppDialog
 import com.example.ui.theme.SchoolNavyPrimary
+import com.example.util.AdmissionFormExportHelper
 import com.example.viewmodel.AppScreen
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -146,6 +150,11 @@ fun AdminDashboardScreen(
     var studentToDelete by remember { mutableStateOf<Student?>(null) }
     var noticeToDelete by remember { mutableStateOf<SchoolNotice?>(null) }
     var showPublishNoticeDialog by remember { mutableStateOf(false) }
+    var showInstallAppDialog by remember { mutableStateOf(false) }
+
+    if (showInstallAppDialog) {
+        InstallShareAppDialog(onDismiss = { showInstallAppDialog = false })
+    }
 
     val filteredStudents = remember(students, studentSearchQuery) {
         val q = studentSearchQuery.trim().lowercase()
@@ -319,6 +328,16 @@ fun AdminDashboardScreen(
                     }
                 },
                 actions = {
+                    IconButton(
+                        onClick = { showInstallAppDialog = true },
+                        modifier = Modifier.testTag("admin_install_share_app_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.InstallMobile,
+                            contentDescription = "ऐप इंस्टॉल एवं शेयर करें",
+                            tint = SchoolNavyPrimary
+                        )
+                    }
                     IconButton(
                         onClick = { showLogoutDialog = true },
                         modifier = Modifier.testTag("admin_logout_button")
@@ -627,6 +646,23 @@ fun AdminDashboardScreen(
                                         Icon(Icons.Default.FactCheck, contentDescription = null, modifier = Modifier.size(14.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
                                         Text("उपस्थिति", fontSize = 11.sp)
+                                    }
+                                    OutlinedButton(
+                                        onClick = {
+                                            val file = AdmissionFormExportHelper.exportAdmissionFormPng(context, stu)
+                                            if (file != null) {
+                                                Toast.makeText(context, "आधिकारिक नामांकन प्रपत्र तैयार है", Toast.LENGTH_SHORT).show()
+                                                AdmissionFormExportHelper.openAdmissionFormImage(context, file)
+                                            } else {
+                                                Toast.makeText(context, "प्रपत्र बनाने में त्रुटि हुई", Toast.LENGTH_SHORT).show()
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(8.dp),
+                                        modifier = Modifier.testTag("admin_stu_form_${stu.mobileNumber}")
+                                    ) {
+                                        Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(14.dp))
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text("नामांकन प्रपत्र", fontSize = 11.sp)
                                     }
                                 }
                             }

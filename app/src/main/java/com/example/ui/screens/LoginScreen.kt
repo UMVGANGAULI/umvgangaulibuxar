@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -76,6 +77,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.example.data.model.AppControlSettings
 import com.example.data.model.SchoolNotice
 import com.example.ui.components.AutoScrollingNoticeBoard
+import com.example.ui.components.InstallShareAppDialog
 import com.example.ui.components.SchoolBannerCard
 import com.example.ui.theme.SchoolCreamBackground
 import com.example.ui.theme.SchoolCreamCanvas
@@ -106,7 +108,12 @@ fun LoginScreen(
     var password by remember { mutableStateOf(lastRegisteredMobile ?: "") }
     var isAdminUserIdVisible by remember { mutableStateOf(false) }
     var isPasswordVisible by remember { mutableStateOf(false) }
+    var showInstallAppDialog by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
+
+    if (showInstallAppDialog) {
+        InstallShareAppDialog(onDismiss = { showInstallAppDialog = false })
+    }
 
     LaunchedEffect(selectedRoleIndex) {
         if (selectedRoleIndex == 2 || previousRoleIndex == 2) {
@@ -580,6 +587,28 @@ fun LoginScreen(
                                 "सार्वजनिक परिणाम (एडमिन द्वारा बंद)"
                             },
                             fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = { showInstallAppDialog = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("home_install_share_app_button"),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.InstallMobile,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "ऐप इंस्टॉल / शेयर करें (Install & Share App)",
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
 

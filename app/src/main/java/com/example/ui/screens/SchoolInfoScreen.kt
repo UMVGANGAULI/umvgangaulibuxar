@@ -21,9 +21,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +35,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.components.InstallShareAppDialog
 import com.example.ui.components.SchoolBannerCard
 import com.example.ui.components.SchoolTopBar
 import com.example.ui.theme.SchoolNavyPrimary
@@ -49,6 +57,12 @@ import com.example.ui.theme.SchoolNavyPrimary
 fun SchoolInfoScreen(
     onBack: () -> Unit
 ) {
+    var showInstallAppDialog by remember { mutableStateOf(false) }
+
+    if (showInstallAppDialog) {
+        InstallShareAppDialog(onDismiss = { showInstallAppDialog = false })
+    }
+
     Scaffold(
         topBar = {
             SchoolTopBar(
@@ -207,6 +221,44 @@ fun SchoolInfoScreen(
                             Icon(Icons.Default.Email, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text("ईमेल: umvgangauli.buxar@gmail.com", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+
+            // App Install & Share Card
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "विद्यालय एंड्रॉयड ऐप इंस्टॉल एवं शेयर करें",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = SchoolNavyPrimary
+                            )
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "अन्य विद्यार्थियों, अभिभावकों एवं शिक्षकों के मोबाइल में ऐप इंस्टॉल करने के लिए APK फ़ाइल सीधे शेयर करें।",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Button(
+                            onClick = { showInstallAppDialog = true },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("school_info_install_app_button"),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = SchoolNavyPrimary)
+                        ) {
+                            Icon(Icons.Default.InstallMobile, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("ऐप इंस्टॉल / APK शेयर करें", fontWeight = FontWeight.Bold)
                         }
                     }
                 }

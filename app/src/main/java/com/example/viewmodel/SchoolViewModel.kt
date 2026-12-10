@@ -91,6 +91,9 @@ class SchoolViewModel(application: Application) : AndroidViewModel(application) 
     private val _lastRegisteredMobile = MutableStateFlow<String?>(null)
     val lastRegisteredMobile: StateFlow<String?> = _lastRegisteredMobile.asStateFlow()
 
+    private val _lastRegisteredStudent = MutableStateFlow<Student?>(null)
+    val lastRegisteredStudent: StateFlow<Student?> = _lastRegisteredStudent.asStateFlow()
+
     // Teacher Registration
     private val _teacherRegMessage = MutableStateFlow<String?>(null)
     val teacherRegMessage: StateFlow<String?> = _teacherRegMessage.asStateFlow()
@@ -250,7 +253,21 @@ class SchoolViewModel(application: Application) : AndroidViewModel(application) 
         villageAddress: String,
         category: String,
         bloodGroup: String,
-        aadharNumber: String
+        aadharNumber: String,
+        academicSession: String = "2025-2026",
+        admissionType: String = "नवीन नामांकन (New Admission)",
+        religion: String = "हिन्दू (Hindu)",
+        nationality: String = "भारतीय (Indian)",
+        isDifferentlyAbled: String = "नहीं (No)",
+        identificationMark: String = "",
+        apaaRId: String = "",
+        previousSchoolName: String = "",
+        previousClassPassed: String = "",
+        tcNumber: String = "",
+        tcDate: String = "",
+        bankAccountNo: String = "",
+        bankIfscCode: String = "",
+        photoUriString: String = ""
     ) {
         _registrationMessage.value = null
         _isRegisterSuccess.value = false
@@ -277,6 +294,8 @@ class SchoolViewModel(application: Application) : AndroidViewModel(application) 
             return
         }
 
+        val generatedAdmNo = "UMVG/${academicSession.takeLast(5)}/ADM-${rollNumber.trim().padStart(2, '0')}-${mobileNumber.trim().takeLast(3)}"
+
         val student = Student(
             fullName = fullName.trim(),
             fatherName = fatherName.trim(),
@@ -291,7 +310,22 @@ class SchoolViewModel(application: Application) : AndroidViewModel(application) 
             villageAddress = villageAddress.trim().ifBlank { "ग्राम: गंगौली, प्रखंड: सिमरी, जिला: बक्सर, बिहार" },
             category = category,
             bloodGroup = bloodGroup,
-            aadharNumber = aadharNumber.trim()
+            aadharNumber = aadharNumber.trim(),
+            admissionNumber = generatedAdmNo,
+            academicSession = academicSession.trim().ifBlank { "2025-2026" },
+            admissionType = admissionType,
+            religion = religion,
+            nationality = nationality,
+            isDifferentlyAbled = isDifferentlyAbled,
+            identificationMark = identificationMark.trim(),
+            apaaRId = apaaRId.trim(),
+            previousSchoolName = previousSchoolName.trim(),
+            previousClassPassed = previousClassPassed.trim(),
+            tcNumber = tcNumber.trim(),
+            tcDate = tcDate.trim(),
+            bankAccountNo = bankAccountNo.trim(),
+            bankIfscCode = bankIfscCode.trim().uppercase(),
+            photoUriString = photoUriString
         )
 
         viewModelScope.launch {
@@ -299,10 +333,11 @@ class SchoolViewModel(application: Application) : AndroidViewModel(application) 
             res.onSuccess { savedStudent ->
                 _isRegisterSuccess.value = true
                 _lastRegisteredMobile.value = savedStudent.mobileNumber
-                _registrationMessage.value = "पंजीकरण सफल! आपका यूजरनेम और पासवर्ड दोनों आपका मोबाइल नंबर (${savedStudent.mobileNumber}) है।"
+                _lastRegisteredStudent.value = savedStudent
+                _registrationMessage.value = "नामांकन प्रपत्र सफलतापूर्वक जमा! आपका यूजरनेम और पासवर्ड दोनों आपका मोबाइल नंबर (${savedStudent.mobileNumber}) है।"
             }.onFailure { ex ->
                 _isRegisterSuccess.value = false
-                _registrationMessage.value = ex.message ?: "पंजीकरण असफल रहा।"
+                _registrationMessage.value = ex.message ?: "नामांकन असफल रहा।"
             }
         }
     }
