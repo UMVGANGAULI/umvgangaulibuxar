@@ -1,0 +1,6 @@
+{
+  "name": "UMV Gangauli",
+  "description": "उच्च माध्यमिक विद्यालय गंगौली (सिमरी, बक्सर, बिहार) छात्र पंजीकरण, लॉगिन एवं बिहार बोर्ड कक्षा 9, 10, 11, 12 पिछले 10 वर्षों के MCQ टेस्ट पोर्टल ऐप।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

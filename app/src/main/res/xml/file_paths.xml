@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/xml">
+    <external-files-path name="external_download_files" path="Download/" />
+    <cache-path name="cache_mcq_papers" path="mcq_papers/" />
+    <files-path name="files_mcq_papers" path="mcq_papers/" />
+    <files-path name="files_staff_cards" path="staff_id_cards/" />
+    <cache-path name="cache_staff_cards" path="staff_id_cards/" />
+    <files-path name="files_certificates" path="certificates/" />
+    <files-path name="files_marksheets" path="marksheets/" />
+</paths>
